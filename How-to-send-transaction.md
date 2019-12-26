@@ -40,6 +40,8 @@ The first param passed to `sendTxWithAuthen` must contain `{ tokenKey, address, 
 ## To upload IPFS and then send transaction
 > Use `ensureToken`
 
+Note: this method can also be used when there is no file to upload to IPFS.
+
 ```js
 import { ensureToken, sendTransaction } from '../../../helper/hooks'
 import { useSelector, useDispatch } from 'react-redux'
