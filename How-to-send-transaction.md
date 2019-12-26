@@ -28,7 +28,7 @@ function StupidComponent(props) {
 ```js
 import { sendTxWithAuthen } from '../../helper/hooks'
 
-class PuConfirmLock extends React.Component {
+class SmartComponent extends React.Component {
 
 // ...
 sendTxWithAuthen(this.props, 'editMemory', 0, 'xxx').then(r => showSnackBar('Succeeded'))
@@ -54,7 +54,7 @@ const dispatch = useDispatch()
 const uploadThenSendTx = async txOptions => {
   txOptions = txOptions || { address, tokenAddress }
   const hash = await saveBufferToIpfs(filesBuffer)
-  return sendTransaction(txOptions, 'editMemory', 0, 'xxx').then(r => showSnackBar('Succeeded'))
+  return sendTransaction(txOptions, 'editMemory', 0, 'xxx', { hash: [hash] }).then(r => showSnackBar('Succeeded'))
 }
 
 ensureToken({ tokenKey, dispatch }, uploadThenSendTx).then(r => showSnackBar('Succeeded'))
