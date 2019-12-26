@@ -18,7 +18,8 @@ function StupidComponent(props) {
   const tx = useTx()
   
   // ...
-  tx.sendCommit('editMemory', 0, 'xxx').then(r => showSnackBar('Succeeded'))
+  tx.sendCommit('editMemory', 0, 'xxx')
+    .then(r => showSnackBar('Succeeded'))
   // ...
 }
 ```
@@ -31,7 +32,8 @@ import { sendTxWithAuthen } from '../../helper/hooks'
 class SmartComponent extends React.Component {
 
 // ...
-sendTxWithAuthen(this.props, 'editMemory', 0, 'xxx').then(r => showSnackBar('Succeeded'))
+sendTxWithAuthen(this.props, 'editMemory', 0, 'xxx')
+  .then(r => showSnackBar('Succeeded'))
 // ...
 }
 ```
@@ -54,8 +56,9 @@ const dispatch = useDispatch()
 const uploadThenSendTx = async txOptions => {
   txOptions = txOptions || { address, tokenAddress }
   const hash = await saveBufferToIpfs(filesBuffer)
-  return sendTransaction(txOptions, 'editMemory', 0, 'xxx', { hash: [hash] }).then(r => showSnackBar('Succeeded'))
+  return sendTransaction(txOptions, 'editMemory', 0, 'xxx', { hash: [hash] })
 }
 
-ensureToken({ tokenKey, dispatch }, uploadThenSendTx).then(r => showSnackBar('Succeeded'))
+ensureToken({ tokenKey, dispatch }, uploadThenSendTx)
+  .then(r => showSnackBar('Succeeded'))
 ```
